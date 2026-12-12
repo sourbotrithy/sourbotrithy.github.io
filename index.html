@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Everentips — REAPER Scripts & Theme</title>
-    <meta name="description" content="Everentips: Chord Engine, Beat Engine, Browser and the Kakada theme for REAPER 7. Free to download — pay what you want to support development.">
-    <meta property="og:title" content="Everentips — REAPER Scripts & Theme">
-    <meta property="og:description" content="Chord Engine, Beat Engine, Browser and the Kakada theme for REAPER 7. Free — pay what you want.">
+    <title>Sourbotrithy for REAPER: Theme, Tools and Effects</title>
+    <meta name="description" content="Not just a theme. Sourbotrithy builds working tools into your REAPER theme, plus Project Manager, Render Manager, Browser, Beat Engine, Chord Engine and 19 effects. macOS. Pay what you want.">
+    <meta property="og:title" content="Sourbotrithy for REAPER">
+    <meta property="og:description" content="Not just a theme. A smarter way to work in REAPER: theme, tools and 19 effects in one installer. Pay what you want.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sourbotrithy.github.io/">
+    <meta property="og:image" content="https://sourbotrithy.github.io/images/hero.webp">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -16,11 +18,11 @@
                 extend: {
                     colors: {
                         daw: {
-                            bg: '#121214',
-                            card: '#18181c',
-                            border: '#2a2a32',
-                            accent: '#3b82f6',
-                            hover: '#2563eb',
+                            bg: '#111214',
+                            card: '#18191c',
+                            border: '#2a2b31',
+                            accent: '#4b8fd9',
+                            hover: '#3a7bc4',
                             text: '#f3f4f6',
                             muted: '#9ca3af'
                         }
@@ -32,497 +34,382 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- =====================================================================
-         YOUR LINKS — edit only these lines.
-         One Lemon Squeezy product per tool: paste each product's checkout link.
-         support: optional separate "Support Everentips" product ('' hides the button)
-         github:  your GitHub profile (the public website repository)
+         YOUR LINKS: edit only these lines.
+         download: the Polar checkout link of "Sourbotrithy for REAPER"
+                   ('' shows the Download buttons as "Coming soon")
+         email:    support email shown on the page
          ===================================================================== -->
     <script>
         const LINKS = {
-            chordEngine: 'https://everentips.lemonsqueezy.com/buy/REPLACE-CHORD-ENGINE-LINK',
-            beatEngine:  'https://everentips.lemonsqueezy.com/buy/REPLACE-BEAT-ENGINE-LINK',
-            browser:     'https://everentips.lemonsqueezy.com/buy/REPLACE-BROWSER-LINK',
-            kakada:      'https://everentips.lemonsqueezy.com/buy/REPLACE-KAKADA-THEME-LINK',
-            support:     '',
-            github:      'https://github.com/Everentips'
+            download: '',
+            email:    'sourbotrithy.support@gmail.com'
         };
         const VERSION = '1.0.0';
-
-        // =====================================================================
-        // EXTRA PICTURES PER TOOL — list the files you put in the "images" folder.
-        // Screenshots (.png .jpg .webp), GIFs (.gif) and short videos (.mp4) all work.
-        // Each card's main picture stays images/<tool>.png; these show as small
-        // thumbnails under the card, and every picture opens full-size on click.
-        // Example:  chordEngine: ['chord-engine-2.png', 'chord-engine-sync.gif', 'chord-engine-demo.mp4'],
-        // =====================================================================
-        const GALLERY = {
-            chordEngine: [],
-            beatEngine:  [],
-            browser:     [],
-            kakada:      []
-        };
     </script>
     <style>
         html { scroll-behavior: smooth; }
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
         details[open] .faq-chevron { transform: rotate(180deg); }
-        code { font-size: 0.85em; background: #2a2a32; padding: 0.1em 0.4em; border-radius: 0.3em; }
-        .gallery:empty { display: none; }
-        .thumb { position: relative; width: 72px; height: 44px; border-radius: 8px; overflow: hidden; border: 1px solid #2a2a32; background: #121214; cursor: zoom-in; flex: none; }
-        .thumb:hover, .thumb:focus-visible { border-color: #3b82f6; outline: none; }
-        .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .thumb .badge { position: absolute; right: 3px; bottom: 3px; font: 600 9px/1 system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.65); padding: 2px 4px; border-radius: 4px; }
-        .card-shot { cursor: zoom-in; }
-        #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.92); display: none; align-items: center; justify-content: center; padding: 56px 16px; }
+        code { font-size: 0.85em; background: #2a2b31; padding: 0.1em 0.4em; border-radius: 0.3em; }
+        .shot { cursor: zoom-in; border-radius: 14px; border: 1px solid #2a2b31; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+        .glow { background: radial-gradient(ellipse at center, rgba(75,143,217,.18), transparent 65%); }
+        .soon { opacity: .55; pointer-events: none; }
+        #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.94); display: none; align-items: center; justify-content: center; padding: 56px 16px; }
         #lightbox.open { display: flex; }
-        #lightbox .stage { max-width: 100%; max-height: 100%; display: flex; align-items: center; justify-content: center; }
-        #lightbox .stage img, #lightbox .stage video { max-width: min(1400px, 100%); max-height: calc(100vh - 112px); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-        #lightbox button { position: absolute; color: #f3f4f6; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
-        #lightbox button:hover { background: rgba(255,255,255,.16); }
-        #lightbox .lb-close { top: 12px; right: 12px; }
-        #lightbox .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-        #lightbox .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
-        #lightbox .lb-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #9ca3af; font-size: 12px; }
+        #lightbox img { max-width: min(1600px, 100%); max-height: calc(100vh - 112px); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+        #lightbox button { position: absolute; top: 12px; right: 12px; color: #f3f4f6; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); width: 44px; height: 44px; border-radius: 999px; }
     </style>
 </head>
 <body class="bg-daw-bg text-daw-text font-sans antialiased selection:bg-daw-accent selection:text-white">
 
-    <!-- Navigation Header -->
+    <!-- Header -->
     <header class="border-b border-daw-border bg-daw-bg/80 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#" class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/20">
                     <i class="fa-solid fa-sliders text-white"></i>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg tracking-tight leading-none">Everentips</span>
-                    <span class="text-[11px] text-daw-muted tracking-wide mt-0.5">by Sourbotrithy</span>
+                    <span class="font-bold text-lg tracking-tight leading-none">Sourbotrithy</span>
+                    <span class="text-[11px] text-daw-muted tracking-wide mt-0.5">for REAPER</span>
                 </div>
             </a>
             <nav class="hidden md:flex items-center space-x-6 text-sm text-daw-muted">
+                <a href="#theme" class="hover:text-daw-text transition">Theme</a>
                 <a href="#tools" class="hover:text-daw-text transition">Tools</a>
-                <a href="#install" class="hover:text-daw-text transition">Installation</a>
+                <a href="#effects" class="hover:text-daw-text transition">Effects</a>
+                <a href="#install" class="hover:text-daw-text transition">Install</a>
                 <a href="#faq" class="hover:text-daw-text transition">FAQ</a>
-                <a data-link="github" href="#" target="_blank" rel="noopener" class="hover:text-daw-text transition"><i class="fa-brands fa-github text-base"></i> GitHub</a>
             </nav>
-            <a href="#tools" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition">
-                Download
-            </a>
+            <a href="#download" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition">Download</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="py-16 md:py-20 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+    <!-- Hero -->
+    <section class="pt-16 md:pt-20 pb-10 px-4 sm:px-6 text-center max-w-5xl mx-auto">
         <div class="inline-flex items-center space-x-2 bg-daw-card border border-daw-border px-3.5 py-1.5 rounded-full text-xs text-daw-muted mb-6">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Version <span data-version>1.0.0</span> • Free — pay what you want</span>
+            <span>Version <span data-version>1.0.0</span> &bull; macOS &bull; Pay what you want</span>
         </div>
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            Supercharge Your REAPER Workflow
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            <span class="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">Not just a theme.</span><br>
+            <span class="text-daw-accent">A smarter way to work in REAPER.</span>
         </h1>
-        <p class="text-lg md:text-xl text-daw-muted mb-10 max-w-2xl mx-auto leading-relaxed">
-            A chord track, a step sequencer, a sidebar browser and a clean flat theme — built by a producer, for producers. Free to download, with optional support.
+        <p class="text-lg md:text-xl text-daw-muted mb-10 max-w-3xl mx-auto leading-relaxed">
+            Most REAPER themes only change how REAPER looks. Sourbotrithy builds working tools into the theme itself, and adds a Project Manager, Render Manager, Browser, Beat Engine, Chord Engine and 19 effects. One installer.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#tools" class="w-full sm:w-auto bg-daw-accent hover:bg-daw-hover text-white font-medium px-8 py-3 rounded-xl shadow-lg shadow-blue-500/20 transition text-center">
-                <i class="fa-solid fa-download mr-1.5"></i> Get the Tools
+            <a data-link="download" href="#download" class="w-full sm:w-auto bg-daw-accent hover:bg-daw-hover text-white font-medium px-8 py-3 rounded-xl shadow-lg shadow-blue-500/20 transition text-center">
+                <i class="fa-solid fa-download mr-1.5"></i> <span class="dl-label">Download free</span>
             </a>
-            <a href="#install" class="w-full sm:w-auto bg-daw-card hover:bg-daw-border border border-daw-border font-medium px-8 py-3 rounded-xl transition text-center">
-                How to Install
-            </a>
+            <a href="#theme" class="w-full sm:w-auto bg-daw-card hover:bg-daw-border border border-daw-border font-medium px-8 py-3 rounded-xl transition text-center">See what's inside</a>
         </div>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-daw-muted">
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-daw-muted">
             <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> REAPER 7+</span>
-            <span><i class="fa-brands fa-apple mr-1"></i> macOS &amp; <i class="fa-brands fa-windows mx-1"></i> Windows</span>
-            <span><i class="fa-solid fa-code mr-1"></i> Plain, readable <code>.lua</code> source</span>
+            <span><i class="fa-brands fa-apple mr-1"></i> macOS</span>
+            <span><i class="fa-solid fa-hand-holding-heart mr-1"></i> $0 is fine</span>
             <span><i class="fa-solid fa-ban mr-1"></i> No account or license key</span>
         </div>
     </section>
+    <section class="px-4 sm:px-6 max-w-6xl mx-auto pb-16 relative">
+        <div class="glow absolute inset-0 -z-10"></div>
+        <img src="images/hero.webp" alt="The Sourbotrithy theme in REAPER" class="shot w-full" data-zoom>
+    </section>
 
-    <!-- Tools Section -->
+    <!-- Theme features -->
+    <section id="theme" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-daw-border/50 scroll-mt-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold tracking-tight">A theme that works for you</h2>
+            <p class="text-daw-muted mt-3 max-w-2xl mx-auto">Buttons on your tracks, mixer and transport that do real jobs with one click. Switch to another theme and they step aside; switch back and they return.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-table-cells text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Auto grid</h3><p class="text-sm text-daw-muted">The grid follows your zoom in the arrange view and MIDI editor. A grid box in the transport shows the value.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-water text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Reverb and Delay buttons</h3><p class="text-sm text-daw-muted">On every track: one click sends it, or all selected tracks, to your reverb or delay bus.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-volume-xmark text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Mute all sends</h3><p class="text-sm text-daw-muted">Hear a track dry in one click, then bring every send back.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-headphones text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Solo follows sends</h3><p class="text-sm text-daw-muted">Solo a track and hear it with its reverb and delay, not bone dry.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-layer-group text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Grouped sends</h3><p class="text-sm text-daw-muted">Move one send and the same send on all selected tracks follows, keeping their balance.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-arrow-right-to-bracket text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Sidechain button</h3><p class="text-sm text-daw-muted">In every plugin window: pick a track and the routing is done for you.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-diagram-project text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Bus wires</h3><p class="text-sm text-daw-muted">See how a track is routed to its buses, in the track panel and in the mixer.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-icons text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Track icons and colours</h3><p class="text-sm text-daw-muted">Pick icons for one or many tracks. Click a track's colour strip to recolour it.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-plug text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">FX slot opens the Browser</h3><p class="text-sm text-daw-muted">Click an empty mixer FX slot and the Browser opens, ready to search.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-expand text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">MIDI helpers</h3><p class="text-sm text-daw-muted">Full-screen MIDI editor in one click, and smart duplicate that follows the grid.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-clone text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Takes button</h3><p class="text-sm text-daw-muted">Show all takes in lanes from a small button on the track.</p></div>
+            <div class="bg-daw-card border border-daw-border rounded-xl p-5"><i class="fa-solid fa-gauge-high text-daw-accent mb-3"></i><h3 class="font-semibold mb-1">Smart transport</h3><p class="text-sm text-daw-muted">Buttons for the managers and engines, metronome, pre-roll, ripple, auto-scroll and more.</p></div>
+        </div>
+    </section>
+
+    <!-- Tools -->
     <section id="tools" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-daw-border/50 scroll-mt-16">
-        <div class="mb-10">
-            <h2 class="text-2xl font-bold tracking-tight">The Tools</h2>
-            <p class="text-sm text-daw-muted mt-1">Take only what you need — every tool is its own free download. Pay what you want ($0 is fine).</p>
+        <div class="text-center mb-14">
+            <h2 class="text-3xl font-bold tracking-tight">The tools</h2>
+            <p class="text-daw-muted mt-3">Built into the theme's transport bar, one click away.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-
-            <!-- Chord Engine -->
-            <article class="bg-daw-card border border-daw-border rounded-2xl overflow-hidden flex flex-col hover:border-daw-accent/50 transition duration-300">
-                <div class="h-48 bg-gradient-to-br from-gray-900 to-gray-950 border-b border-daw-border p-4 flex flex-col justify-between relative overflow-hidden group">
-                    <!-- screenshot: put images/chord-engine.png next to this page -->
-                    <img src="images/chord-engine.png" alt="Chord Engine in REAPER" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
-                    <div class="flex justify-between items-center z-10">
-                        <span class="text-xs font-mono bg-indigo-500/10 text-indigo-300 px-2.5 py-1 rounded-md border border-indigo-500/20 backdrop-blur">Chords &amp; MIDI</span>
-                        <span class="text-xs text-daw-muted font-mono">v<span data-version>1.0.0</span></span>
-                    </div>
-                    <div class="z-10 text-center my-auto icon-fallback">
-                        <i class="fa-solid fa-music text-3xl text-indigo-400 mb-2"></i>
-                        <p class="text-xs text-daw-muted font-mono">Chord lane above your arrange view</p>
-                    </div>
-                    <div></div>
-                </div>
-                <div class="p-6 flex-1">
-                    <h3 class="text-xl font-bold mb-2">Chord Engine</h3>
-                    <p class="text-sm text-daw-muted leading-relaxed mb-4">
-                        A chord track for REAPER. See, write and hear your song's chords on a lane that follows the timeline.
-                    </p>
+        <div class="space-y-20">
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-3"><img src="images/project-manager.webp" alt="Project Manager" class="shot w-full" data-zoom loading="lazy"></div>
+                <div class="md:col-span-2">
+                    <span class="text-xs font-mono text-daw-accent">START PAGE</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-3">Project Manager</h3>
+                    <p class="text-daw-muted mb-4">A start page for REAPER that opens when REAPER starts.</p>
                     <ul class="text-sm text-daw-muted space-y-1.5">
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord detection from MIDI <em>and</em> audio</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord Sync: MIDI follows your chords (Pattern, Harmony, Bass)</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord palette, Chord Monitor and song key</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Tempo detection</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Recent projects and your whole projects folder</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Project templates</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Project details: tempo, sample rate, tracks, notes</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Audio device setup</li>
                     </ul>
-                    <div class="gallery" data-gallery="chordEngine"></div>
                 </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-3 border-t border-daw-border/40">
-                    <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">Pay what you want ($0+)</span>
-                    <a data-link="chordEngine" href="#" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
-                        Download <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Beat Engine -->
-            <article class="bg-daw-card border border-daw-border rounded-2xl overflow-hidden flex flex-col hover:border-daw-accent/50 transition duration-300">
-                <div class="h-48 bg-gradient-to-br from-gray-900 to-gray-950 border-b border-daw-border p-4 flex flex-col justify-between relative overflow-hidden group">
-                    <img src="images/beat-engine.png" alt="Beat Engine in REAPER" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
-                    <div class="flex justify-between items-center z-10">
-                        <span class="text-xs font-mono bg-orange-500/10 text-orange-300 px-2.5 py-1 rounded-md border border-orange-500/20 backdrop-blur">Drums &amp; Sequencing</span>
-                        <span class="text-xs text-daw-muted font-mono">v<span data-version>1.0.0</span></span>
-                    </div>
-                    <div class="z-10 text-center my-auto icon-fallback">
-                        <i class="fa-solid fa-table-cells text-3xl text-orange-400 mb-2"></i>
-                        <p class="text-xs text-daw-muted font-mono">Step sequencer &amp; drum rack</p>
-                    </div>
-                    <div></div>
-                </div>
-                <div class="p-6 flex-1">
-                    <h3 class="text-xl font-bold mb-2">Beat Engine</h3>
-                    <p class="text-sm text-daw-muted leading-relaxed mb-4">
-                        A fast step sequencer and drum rack for sampler tracks — program beats in patterns, right inside REAPER.
-                    </p>
-                    <ul class="text-sm text-daw-muted space-y-1.5">
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Merge (one kit track) or Split (one track per sound)</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Linked pattern copies: edit once, every copy follows</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Drag samples in from the Browser, Finder/Explorer or Media Explorer</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Swing, per-pad volume, pan, mute and solo</li>
-                    </ul>
-                    <div class="gallery" data-gallery="beatEngine"></div>
-                </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-3 border-t border-daw-border/40">
-                    <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">Pay what you want ($0+)</span>
-                    <a data-link="beatEngine" href="#" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
-                        Download <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Browser -->
-            <article class="bg-daw-card border border-daw-border rounded-2xl overflow-hidden flex flex-col hover:border-daw-accent/50 transition duration-300">
-                <div class="h-48 bg-gradient-to-br from-gray-900 to-gray-950 border-b border-daw-border p-4 flex flex-col justify-between relative overflow-hidden group">
-                    <img src="images/browser.png" alt="Everentips Browser in REAPER" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
-                    <div class="flex justify-between items-center z-10">
-                        <span class="text-xs font-mono bg-blue-500/10 text-blue-300 px-2.5 py-1 rounded-md border border-blue-500/20 backdrop-blur">Workflow</span>
-                        <span class="text-xs text-daw-muted font-mono">v<span data-version>1.0.0</span></span>
-                    </div>
-                    <div class="z-10 text-center my-auto icon-fallback">
-                        <i class="fa-solid fa-folder-tree text-3xl text-daw-accent mb-2"></i>
-                        <p class="text-xs text-daw-muted font-mono">Everything in one sidebar</p>
-                    </div>
-                    <div></div>
-                </div>
-                <div class="p-6 flex-1">
-                    <h3 class="text-xl font-bold mb-2">Browser</h3>
-                    <p class="text-sm text-daw-muted leading-relaxed mb-4">
-                        A vertical sidebar for instruments, effects, scripts, samples, MIDI and track templates.
-                    </p>
-                    <ul class="text-sm text-daw-muted space-y-1.5">
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Preview samples in time with your project</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Drag an instrument out to make a new track</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Favorites, recent items and fast search</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Keyboard friendly: arrows to preview, Space to play</li>
-                    </ul>
-                    <div class="gallery" data-gallery="browser"></div>
-                </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-3 border-t border-daw-border/40">
-                    <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">Pay what you want ($0+)</span>
-                    <a data-link="browser" href="#" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
-                        Download <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Kakada theme -->
-            <article class="bg-daw-card border border-daw-border rounded-2xl overflow-hidden flex flex-col hover:border-daw-accent/50 transition duration-300">
-                <div class="h-48 bg-gradient-to-br from-gray-900 to-gray-950 border-b border-daw-border p-4 flex flex-col justify-between relative overflow-hidden group">
-                    <img src="images/kakada.png" alt="Kakada theme for REAPER" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
-                    <div class="flex justify-between items-center z-10">
-                        <span class="text-xs font-mono bg-emerald-500/10 text-emerald-300 px-2.5 py-1 rounded-md border border-emerald-500/20 backdrop-blur">Theme</span>
-                        <span class="text-xs text-daw-muted font-mono">v<span data-version>1.0.0</span></span>
-                    </div>
-                    <div class="z-10 text-center my-auto icon-fallback">
-                        <i class="fa-solid fa-palette text-3xl text-emerald-400 mb-2"></i>
-                        <p class="text-xs text-daw-muted font-mono">Flat, dark, easy on the eyes</p>
-                    </div>
-                    <div></div>
-                </div>
-                <div class="p-6 flex-1">
-                    <h3 class="text-xl font-bold mb-2">Kakada Theme</h3>
-                    <p class="text-sm text-daw-muted leading-relaxed mb-4">
-                        A clean, flat dark theme for long sessions, with a full set of redrawn toolbar icons.
-                    </p>
-                    <ul class="text-sm text-daw-muted space-y-1.5">
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>One-click FX bypass and sends mute on every mixer strip</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Redrawn toolbar icons at 100%, 150% and 200%</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>One-click installer — changes nothing else</li>
-                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Built on REAPER's Default 7 theme</li>
-                    </ul>
-                    <div class="gallery" data-gallery="kakada"></div>
-                </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-3 border-t border-daw-border/40">
-                    <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">Pay what you want ($0+)</span>
-                    <a data-link="kakada" href="#" class="bg-daw-accent hover:bg-daw-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
-                        Download <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Support Section -->
-    <section id="support" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-daw-border/50 scroll-mt-16">
-        <div class="bg-daw-card border border-daw-border rounded-2xl p-6 md:p-10 text-center relative overflow-hidden">
-            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500"></div>
-            <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                <i class="fa-solid fa-heart text-emerald-400 text-xl"></i>
             </div>
-            <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">Free, Supported by You</h2>
-            <p class="text-daw-muted mb-6 max-w-xl mx-auto leading-relaxed">
-                Every tool is free: enter $0 at checkout and download. If a tool saves you time, paying what you want funds updates and new tools. Every bit of support is truly appreciated.
-            </p>
-            <a data-link="support" href="#" class="inline-block w-full sm:w-auto bg-daw-accent hover:bg-daw-hover text-white font-semibold px-8 py-3 rounded-xl shadow-lg shadow-blue-500/20 transition">
-                <i class="fa-solid fa-mug-hot mr-1.5"></i> Support Everentips
-            </a>
-            <p class="text-xs text-daw-muted mt-6">Secure checkout by Lemon Squeezy.</p>
+
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-2 md:order-1 order-2">
+                    <span class="text-xs font-mono text-daw-accent">EXPORT</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-3">Render Manager</h3>
+                    <p class="text-daw-muted mb-4">A clean replacement for REAPER's render window. Choose, check, press Render.</p>
+                    <ul class="text-sm text-daw-muted space-y-1.5">
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Mix or stems; whole song, time selection or regions</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>WAV, FLAC and MP3, two formats in one render</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Loudness targets with a true-peak limit</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Metadata tags and cover artwork</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 md:order-2 order-1"><img src="images/render-manager.webp" alt="Render Manager" class="shot w-full" data-zoom loading="lazy"></div>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-3"><img src="images/browser.webp" alt="Browser" class="shot w-full" data-zoom loading="lazy"></div>
+                <div class="md:col-span-2">
+                    <span class="text-xs font-mono text-daw-accent">WORKFLOW</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-3">Browser</h3>
+                    <p class="text-daw-muted mb-4">One sidebar for instruments, effects, scripts, samples, MIDI and templates.</p>
+                    <ul class="text-sm text-daw-muted space-y-1.5">
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Plugins by category, vendor, format or A-Z, with pictures</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Samples sorted into types, with key and length filters</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Preview in time with your project</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Favourites and fast search</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-2 md:order-1 order-2">
+                    <span class="text-xs font-mono text-daw-accent">DRUMS</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-3">Beat Engine</h3>
+                    <p class="text-daw-muted mb-4">A step sequencer and drum rack for sampler tracks. The steps are real MIDI.</p>
+                    <ul class="text-sm text-daw-muted space-y-1.5">
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Step grid with velocity bars</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Sample and envelope editor for every pad</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Patterns, swing, linked pattern copies</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Plus <strong class="text-daw-text">Sound Engine</strong> for 808s, bass and keys</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 md:order-2 order-1"><img src="images/beat-engine.webp" alt="Beat Engine" class="shot w-full" data-zoom loading="lazy"></div>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-3"><img src="images/chord-engine.webp" alt="Chord Engine" class="shot w-full" data-zoom loading="lazy"></div>
+                <div class="md:col-span-2">
+                    <span class="text-xs font-mono text-daw-accent">CHORDS</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-3">Chord Engine</h3>
+                    <p class="text-daw-muted mb-4">A chord track for REAPER. Write, see and hear your song's chords.</p>
+                    <ul class="text-sm text-daw-muted space-y-1.5">
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Diatonic chords for any key, extensions and qualities</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord lane on the timeline and live Chord Monitor</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord detection from MIDI and audio</li>
+                        <li><i class="fa-solid fa-check text-daw-accent mr-2"></i>Chord Sync: MIDI that follows your chords</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Installation Section -->
+    <!-- Effects -->
+    <section id="effects" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-daw-border/50 scroll-mt-16">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold tracking-tight">19 effects</h2>
+            <p class="text-daw-muted mt-3">Mixing and mastering effects (JSFX) with factory presets, styled to match the theme.</p>
+        </div>
+        <img src="images/effects.webp" alt="Sourbotrithy effects" class="shot w-full mb-8" data-zoom loading="lazy">
+        <div class="flex flex-wrap justify-center gap-2 text-sm">
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">EQ</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Compressor</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">FET Compressor</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Opto Compressor</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Mastering Comp</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Limiter</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Multiband</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Imager</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Reverb</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Echo</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Chorus</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Flanger</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Phaser</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Saturator</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Vinyl</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">De-Esser</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Mouth De-Click</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">De-Breath</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Vocal Rider</span>
+        </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-daw-border/50 scroll-mt-16">
+        <div class="bg-daw-card border border-daw-border rounded-2xl p-6 md:p-10 text-center relative overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-500 via-blue-600 to-emerald-500"></div>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">Sourbotrithy for REAPER <span class="text-daw-muted font-normal text-lg">v<span data-version>1.0.0</span></span></h2>
+            <p class="text-daw-muted mb-6 max-w-xl mx-auto leading-relaxed">
+                Theme, tools and 19 effects in one installer. Pay what you want: enter $0 and download, or pay what it's worth to you. Every payment helps Sourbotrithy grow.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 text-sm text-daw-muted mb-8 max-w-2xl mx-auto">
+                <div class="bg-daw-bg border border-daw-border rounded-lg py-3"><i class="fa-solid fa-palette text-daw-accent mr-1.5"></i>Smart theme</div>
+                <div class="bg-daw-bg border border-daw-border rounded-lg py-3"><i class="fa-solid fa-toolbox text-daw-accent mr-1.5"></i>Tools</div>
+                <div class="bg-daw-bg border border-daw-border rounded-lg py-3"><i class="fa-solid fa-wave-square text-daw-accent mr-1.5"></i>19 effects</div>
+            </div>
+            <a data-link="download" href="#download" class="inline-block w-full sm:w-auto bg-daw-accent hover:bg-daw-hover text-white font-semibold px-10 py-3.5 rounded-xl shadow-lg shadow-blue-500/20 transition">
+                <i class="fa-solid fa-download mr-1.5"></i> <span class="dl-label">Download free</span>
+            </a>
+            <p class="text-xs text-daw-muted mt-5">macOS &bull; REAPER 7+ &bull; Secure checkout by Polar</p>
+        </div>
+    </section>
+
+    <!-- Install -->
     <section id="install" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-daw-border/50 scroll-mt-16">
-        <h2 class="text-2xl font-bold tracking-tight mb-2 text-center">How to Install</h2>
-        <p class="text-sm text-daw-muted text-center mb-10">About 5 minutes. Everything you need is free. Each download also has this guide in <code>README - Start Here.txt</code>.</p>
+        <h2 class="text-3xl font-bold tracking-tight mb-2 text-center">How to install</h2>
+        <p class="text-sm text-daw-muted text-center mb-10">About 5 minutes. Everything you need is free. The same steps are in the README inside the download.</p>
 
         <div class="bg-daw-card border border-daw-border rounded-xl p-5 mb-6">
             <h3 class="font-semibold mb-3"><i class="fa-solid fa-list-check text-daw-accent mr-2"></i>Requirements</h3>
             <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-daw-muted">
-                <div><strong class="text-daw-text">REAPER 7</strong> or newer</div>
-                <div><strong class="text-daw-text">ReaPack</strong> — REAPER's package manager</div>
-                <div><strong class="text-daw-text">ReaImGui</strong> 0.9+ — draws the windows (required)</div>
-                <div><strong class="text-daw-text">SWS Extension</strong> — preview, drag &amp; drop (required)</div>
-                <div><strong class="text-daw-text">js_ReaScriptAPI</strong> — drag &amp; drop, alignment (recommended)</div>
+                <div><strong class="text-daw-text">macOS</strong></div>
+                <div><strong class="text-daw-text">REAPER 7.0</strong> or newer (tested on 7.86)</div>
+                <div><strong class="text-daw-text">ReaPack</strong>: REAPER's package manager</div>
+                <div><strong class="text-daw-text">SWS</strong> extension</div>
+                <div><strong class="text-daw-text">ReaImGui</strong>: draws the tool windows</div>
+                <div><strong class="text-daw-text">js_ReaScriptAPI</strong>: powers the theme's buttons</div>
             </div>
+            <p class="text-xs text-daw-muted mt-3"><i class="fa-solid fa-circle-info mr-1"></i>Without the extensions the theme still looks right, but its buttons and tools can't work.</p>
         </div>
 
         <ol class="space-y-4">
             <li class="bg-daw-card border border-daw-border p-5 rounded-xl flex items-start space-x-4">
                 <div class="w-8 h-8 rounded-lg bg-daw-border flex items-center justify-center font-mono text-sm font-bold shrink-0">1</div>
                 <div>
-                    <h4 class="font-semibold mb-1">Install ReaPack and SWS</h4>
-                    <p class="text-sm text-daw-muted leading-relaxed">In REAPER, choose <strong>Options &gt; Show REAPER resource path</strong>. Download ReaPack from <a href="https://reapack.com" target="_blank" rel="noopener" class="text-daw-accent hover:underline">reapack.com</a> and SWS from <a href="https://www.sws-extension.org" target="_blank" rel="noopener" class="text-daw-accent hover:underline">sws-extension.org</a>, put them in the <code>UserPlugins</code> folder there, then restart REAPER.</p>
+                    <h4 class="font-semibold mb-1">Install ReaPack</h4>
+                    <p class="text-sm text-daw-muted leading-relaxed">Download it from <a href="https://reapack.com" target="_blank" rel="noopener" class="text-daw-accent hover:underline">reapack.com</a>. In REAPER choose <strong>Options &gt; Show REAPER resource path</strong>, put the file in the <code>UserPlugins</code> folder there, and restart REAPER.</p>
                 </div>
             </li>
             <li class="bg-daw-card border border-daw-border p-5 rounded-xl flex items-start space-x-4">
                 <div class="w-8 h-8 rounded-lg bg-daw-border flex items-center justify-center font-mono text-sm font-bold shrink-0">2</div>
                 <div>
-                    <h4 class="font-semibold mb-1">Install ReaImGui and js_ReaScriptAPI</h4>
-                    <p class="text-sm text-daw-muted leading-relaxed"><strong>Extensions &gt; ReaPack &gt; Browse packages</strong>. Type <code>imgui</code> and install <strong>"ReaImGui: ReaScript binding for Dear ImGui"</strong> (category API). Then search <code>js_ReaScriptAPI</code> and install it. Click <strong>Apply</strong> and restart REAPER.</p>
-                    <p class="text-xs text-daw-muted mt-2"><i class="fa-solid fa-circle-info mr-1"></i>Tip: it is Rea<strong>I</strong>mGui with a capital <em>i</em> — typing <code>imgui</code> avoids the mix-up.</p>
+                    <h4 class="font-semibold mb-1">Install SWS, ReaImGui and js_ReaScriptAPI</h4>
+                    <p class="text-sm text-daw-muted leading-relaxed"><strong>Extensions &gt; ReaPack &gt; Browse packages</strong>. Search and install <code>SWS</code>, <code>imgui</code> (<strong>"ReaImGui: ReaScript binding for Dear ImGui"</strong>) and <code>js_ReaScriptAPI</code>. Click <strong>Apply</strong> and restart REAPER. (SWS is also at <a href="https://www.sws-extension.org" target="_blank" rel="noopener" class="text-daw-accent hover:underline">sws-extension.org</a>.)</p>
                 </div>
             </li>
             <li class="bg-daw-card border border-daw-border p-5 rounded-xl flex items-start space-x-4">
                 <div class="w-8 h-8 rounded-lg bg-daw-border flex items-center justify-center font-mono text-sm font-bold shrink-0">3</div>
                 <div>
-                    <h4 class="font-semibold mb-1">Add the scripts</h4>
-                    <p class="text-sm text-daw-muted leading-relaxed">Unzip each download and copy its <code>Scripts/Everentips</code> folder into REAPER's <code>Scripts</code> folder — several tools simply share one <code>Everentips</code> folder. Open the <strong>Action List &gt; New action &gt; Load ReaScript</strong> and load the tool (for example <code>Everentips - Chord Engine.lua</code>). Give it a shortcut or toolbar button.</p>
-                    <p class="text-xs text-daw-muted mt-2"><i class="fa-solid fa-circle-info mr-1"></i>No need to load the Beat Engine Linker — Beat Engine sets it up by itself.</p>
+                    <h4 class="font-semibold mb-1">Run the installer</h4>
+                    <p class="text-sm text-daw-muted leading-relaxed">Unzip the download and double-click <code>Install Sourbotrithy.command</code>. It asks you to quit REAPER, installs everything and opens REAPER with the theme.</p>
+                    <p class="text-xs text-daw-muted mt-2"><i class="fa-solid fa-circle-info mr-1"></i>If macOS blocks it the first time: right-click the file &gt; <strong>Open</strong> &gt; <strong>Open</strong>.</p>
                 </div>
             </li>
             <li class="bg-daw-card border border-daw-border p-5 rounded-xl flex items-start space-x-4">
                 <div class="w-8 h-8 rounded-lg bg-daw-border flex items-center justify-center font-mono text-sm font-bold shrink-0">4</div>
                 <div>
-                    <h4 class="font-semibold mb-1">Install the Kakada theme <span class="text-xs font-normal text-daw-muted">(optional)</span></h4>
-                    <p class="text-sm text-daw-muted leading-relaxed">Unzip the Kakada download, then load and run <code>Install Kakada.lua</code> the same way and restart REAPER. It installs the theme and its toolbar icons — nothing else changes.</p>
+                    <h4 class="font-semibold mb-1">Set four REAPER settings</h4>
+                    <p class="text-sm text-daw-muted leading-relaxed">Open <code>Sourbotrithy - Recommended settings.pdf</code> from the download. It shows four quick settings and how to dock the Browser and Chord Engine, so the theme looks and works as designed.</p>
                 </div>
             </li>
         </ol>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- FAQ -->
     <section id="faq" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-daw-border/50 scroll-mt-16">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">FAQ</h2>
+        <h2 class="text-3xl font-bold tracking-tight mb-8 text-center">FAQ</h2>
         <div class="space-y-3">
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Is it really free?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes. Enter $0 at checkout and download. If the tools save you time, paying what you want helps fund updates and new tools.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes. Enter $0 at checkout and download. If Sourbotrithy saves you time, paying what you want funds updates and new tools.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
-                <summary class="flex justify-between items-center font-semibold">Is it safe to run?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">The scripts are plain, readable <code>.lua</code> files — nothing is hidden or compiled, so you (or anyone) can check exactly what they do. They only work inside your REAPER projects.</p>
+                <summary class="flex justify-between items-center font-semibold">Does it work on Windows?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Not yet. Version 1.0 is made and tested for macOS only.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
-                <summary class="flex justify-between items-center font-semibold">Does it work on Mac and Windows?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">The tools are built for REAPER 7 and use cross-platform extensions (ReaImGui, SWS, js_ReaScriptAPI). They are developed and tested on macOS; please report anything that behaves differently on Windows.</p>
+                <summary class="flex justify-between items-center font-semibold">Does it change my other REAPER settings?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">The installer adds the theme, its icons, the scripts and the effects, and backs up any file it replaces (in <code>REAPER/Sourbotrithy Backups</code>). The theme's buttons only work while the Sourbotrithy theme is selected; the "Switch theme" action takes you back to any other theme.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
-                <summary class="flex justify-between items-center font-semibold">A script says ReaImGui is missing — what now?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Open <strong>Extensions &gt; ReaPack &gt; Browse packages</strong>, type <code>imgui</code>, right-click <strong>"ReaImGui: ReaScript binding for Dear ImGui"</strong> and choose <strong>Install</strong> (or <strong>Reinstall</strong> if it is already there). Click Apply and restart REAPER.</p>
+                <summary class="flex justify-between items-center font-semibold">A tool says ReaImGui is missing. What now?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Open <strong>Extensions &gt; ReaPack &gt; Browse packages</strong>, type <code>imgui</code>, right-click <strong>"ReaImGui: ReaScript binding for Dear ImGui"</strong> and choose <strong>Install</strong>. Click Apply and restart REAPER.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Can I use it in commercial music?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes. Use the tools for any music, personal or commercial — no credit needed. What you may not do is re-share, re-upload or sell the scripts; please link people to this page instead.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes, for any music, personal or commercial. What you may not do is re-share, re-upload or sell the files; please link people to this page instead.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">How do I get updates?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">New versions are posted here. Download again with the same link and replace the files in your <code>Scripts/Everentips</code> folder — your settings are kept.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">New versions are posted here. Download the newest installer and run it again: your settings and presets are kept.</p>
+            </details>
+            <details class="bg-daw-card border border-daw-border rounded-xl p-5">
+                <summary class="flex justify-between items-center font-semibold">I need help<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Email <a data-email href="#" class="text-daw-accent hover:underline"></a> with your macOS and REAPER version and a screenshot.</p>
             </details>
         </div>
     </section>
 
-    <!-- License Section -->
+    <!-- License -->
     <section id="license" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto border-t border-daw-border/50 scroll-mt-16">
         <h2 class="text-lg font-bold tracking-tight mb-3">License</h2>
         <p class="text-sm text-daw-muted leading-relaxed">
-            The scripts are &copy; 2026 Everentips (Sourbotrithy). All rights reserved. They are free to use in your music, personal and commercial; redistribution, resale or re-uploading is prohibited. Full terms are in <code>LICENSE.txt</code> in the download.
-            The Kakada theme is based on the REAPER Default 7 theme &copy; Cockos Inc and is shared under the
+            Sourbotrithy scripts and effects are &copy; 2026 Sourbotrithy. All rights reserved. Free to use in your music, personal and commercial; redistribution, resale or re-uploading is prohibited. Full terms are in <code>LICENSE.txt</code> in the download.
+            Parts of the theme are based on the REAPER Default 7 theme &copy; Cockos Inc, shared under the
             <a href="http://www.gnu.org/licenses/lgpl.html" target="_blank" rel="noopener" class="text-daw-accent hover:underline">GNU LGPL v2 or later</a>.
         </p>
     </section>
 
     <!-- Footer -->
     <footer class="border-t border-daw-border py-8 px-4 sm:px-6 text-center text-xs text-daw-muted space-y-2">
-        <p>&copy; 2026 <strong>Everentips</strong> — Developed by <strong>Sourbotrithy</strong>. Made in Cambodia for REAPER producers worldwide.</p>
-        <p>REAPER is a trademark of Cockos Inc. Everentips is an independent project, not affiliated with Cockos.</p>
+        <p>&copy; 2026 <strong>Sourbotrithy</strong>. Made in Cambodia for REAPER producers worldwide. &bull; <a data-email href="#" class="hover:text-daw-text"></a></p>
+        <p>REAPER is a trademark of Cockos Inc. Sourbotrithy is an independent project, not affiliated with Cockos.</p>
     </footer>
 
-    <!-- full-size picture viewer (filled by the gallery script) -->
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
-        <button type="button" class="lb-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-        <button type="button" class="lb-prev" aria-label="Previous picture"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="stage"></div>
-        <button type="button" class="lb-next" aria-label="Next picture"><i class="fa-solid fa-chevron-right"></i></button>
-        <div class="lb-count"></div>
+        <button type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <img alt="">
     </div>
 
     <script>
-        // apply the links and version from the block at the top
+        // links, version and email from the block at the top
         document.querySelectorAll('[data-link]').forEach(function (a) {
             var url = LINKS[a.getAttribute('data-link')];
-            if (!url) { a.remove(); return; }
-            a.href = url;
-            if (url.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+            if (!url) {
+                a.classList.add('soon');
+                var l = a.querySelector('.dl-label'); if (l) l.textContent = 'Coming soon';
+                return;
+            }
+            a.href = url; a.target = '_blank'; a.rel = 'noopener';
         });
         document.querySelectorAll('[data-version]').forEach(function (s) { s.textContent = VERSION; });
-        // a screenshot replaces the icon placeholder of its card
-        document.querySelectorAll('article img').forEach(function (img) {
-            function hide() { var f = img.parentNode.querySelector('.icon-fallback'); if (f) f.style.visibility = 'hidden'; }
-            if (img.complete && img.naturalWidth) hide(); else img.addEventListener('load', hide);
+        document.querySelectorAll('[data-email]').forEach(function (a) {
+            if (!LINKS.email) { a.remove(); return; }
+            a.href = 'mailto:' + LINKS.email; a.textContent = LINKS.email;
         });
 
-        // gallery: thumbnails under each card + a full-size viewer (screenshots, GIFs, videos)
+        // click a picture to see it full size
         (function () {
-            var lb = document.getElementById('lightbox');
-            var stage = lb.querySelector('.stage'), count = lb.querySelector('.lb-count');
-            var prev = lb.querySelector('.lb-prev'), next = lb.querySelector('.lb-next');
-            var list = [], idx = 0, lastFocus = null;
-            function isVideo(f) { return /\.(mp4|webm|mov)$/i.test(f); }
-
-            function show(i) {
-                idx = (i + list.length) % list.length;
-                var src = list[idx], el;
-                stage.innerHTML = '';
-                if (isVideo(src)) {
-                    el = document.createElement('video');
-                    el.src = src; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true;
-                } else {
-                    el = document.createElement('img');
-                    el.src = src; el.alt = '';
-                }
-                stage.appendChild(el);
-                var many = list.length > 1;
-                count.textContent = many ? (idx + 1) + ' / ' + list.length : '';
-                prev.style.display = next.style.display = many ? '' : 'none';
-            }
-            function open(items, i) {
-                if (!items.length) return;
-                list = items; lastFocus = document.activeElement;
-                lb.classList.add('open'); document.body.style.overflow = 'hidden';
-                show(Math.max(0, i)); lb.querySelector('.lb-close').focus();
-            }
-            function close() {
-                lb.classList.remove('open'); stage.innerHTML = ''; document.body.style.overflow = '';
-                if (lastFocus) lastFocus.focus();
-            }
-            lb.querySelector('.lb-close').addEventListener('click', close);
-            prev.addEventListener('click', function () { show(idx - 1); });
-            next.addEventListener('click', function () { show(idx + 1); });
-            lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) close(); });
-            document.addEventListener('keydown', function (e) {
-                if (!lb.classList.contains('open')) return;
-                if (e.key === 'Escape') close();
-                else if (e.key === 'ArrowLeft' && list.length > 1) show(idx - 1);
-                else if (e.key === 'ArrowRight' && list.length > 1) show(idx + 1);
-            });
-            // swipe on phones
-            var x0 = null;
-            lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-            lb.addEventListener('touchend', function (e) {
-                if (x0 === null || list.length < 2) return;
-                var dx = e.changedTouches[0].clientX - x0; x0 = null;
-                if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-            });
-
-            document.querySelectorAll('[data-gallery]').forEach(function (g) {
-                var art = g.closest('article');
-                var extra = (GALLERY[g.getAttribute('data-gallery')] || []).map(function (f) { return 'images/' + f; });
-                function mainShot() { return art.querySelector('img[alt]:not([alt=""])'); }
-                function loaded(el) { return el.tagName === 'VIDEO' ? el.readyState > 0 : (el.complete && el.naturalWidth > 0); }
-                function items() {   // only pictures that really loaded (a listed file that is missing is skipped)
-                    var m = mainShot();
-                    var list = m && loaded(m) ? [m.getAttribute('src')] : [];
-                    g.querySelectorAll('.thumb').forEach(function (b) {
-                        var el = b.querySelector('img, video');
-                        if (el && loaded(el)) list.push(b.getAttribute('data-src'));
-                    });
-                    return list;
-                }
-                extra.slice().forEach(function (src, i) {
-                    var b = document.createElement('button');
-                    b.type = 'button'; b.className = 'thumb'; b.setAttribute('aria-label', 'Open picture ' + (i + 2));
-                    b.setAttribute('data-src', src);
-                    var vid = isVideo(src), m = document.createElement(vid ? 'video' : 'img');
-                    m.src = src;
-                    if (vid) { m.muted = true; m.preload = 'metadata'; m.playsInline = true; } else { m.loading = 'lazy'; m.alt = ''; }
-                    b.appendChild(m);
-                    if (vid || /\.gif$/i.test(src)) {
-                        var s = document.createElement('span'); s.className = 'badge'; s.textContent = vid ? '▶' : 'GIF'; b.appendChild(s);
-                    }
-                    m.addEventListener('error', function () { b.remove(); });
-                    b.addEventListener('click', function () { var it = items(); open(it, it.indexOf(src)); });
-                    g.appendChild(b);
+            var lb = document.getElementById('lightbox'), big = lb.querySelector('img');
+            function close() { lb.classList.remove('open'); big.src = ''; document.body.style.overflow = ''; }
+            document.querySelectorAll('img[data-zoom]').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    big.src = img.src; big.alt = img.alt;
+                    lb.classList.add('open'); document.body.style.overflow = 'hidden';
                 });
-                if (g.children.length) g.classList.add('flex', 'flex-wrap', 'gap-2', 'mt-4');
-                var main = mainShot();
-                if (main) {
-                    var hook = function () {
-                        main.classList.add('card-shot');
-                        main.addEventListener('click', function () { open(items(), 0); });
-                    };
-                    if (main.complete && main.naturalWidth) hook(); else main.addEventListener('load', hook);
-                }
             });
+            lb.addEventListener('click', function (e) { if (e.target !== big) close(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         })();
     </script>
 </body>
