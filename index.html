@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sourbotrithy for REAPER: Theme, Tools and Effects</title>
-    <meta name="description" content="Not just a theme. Sourbotrithy builds working tools into your REAPER theme, plus Project Manager, Render Manager, Browser, Beat Engine, Chord Engine, MPE Editor and 19 effects. macOS. From $9.">
+    <meta name="description" content="Not just a theme. Sourbotrithy builds working tools into your REAPER theme, plus Project Manager, Render Manager, Browser, Beat Engine, Chord Engine, MPE Editor and 19 effects. macOS. Free download, tools from $5.">
     <meta property="og:title" content="Sourbotrithy for REAPER">
     <meta property="og:description" content="Not just a theme. A smarter way to work in REAPER: theme, tools and 19 effects for macOS.">
     <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
     <!-- =====================================================================
          YOUR LINKS AND PRICES: edit only these lines.
-         theme / engines / complete: the Polar checkout link of each product
+         free / chord / beat / effects / theme / complete: the Polar checkout link of each product
                    ('' shows that button as "Coming soon")
          email:    support email shown on the page
          PRICES:   regular price and sale price of each product, in USD
@@ -45,15 +45,21 @@
          ===================================================================== -->
     <script>
         const LINKS = {
+            free:     '',
+            chord:    '',
+            beat:     '',
+            effects:  '',
             theme:    '',
-            engines:  '',
             complete: '',
             email:    'sourbotrithy.support@gmail.com'
         };
+        // sale = regular: not in the sale
         const PRICES = {
-            theme:    { regular: 15, sale: 9 },
-            engines:  { regular: 19, sale: 12 },
-            complete: { regular: 29, sale: 19 }
+            chord:    { regular: 5,  sale: 5 },
+            beat:     { regular: 7,  sale: 7 },
+            effects:  { regular: 10, sale: 5 },
+            theme:    { regular: 15, sale: 7.5 },
+            complete: { regular: 29, sale: 14.5 }
         };
         const SALE = { ends: '2026-12-31', label: 'Launch sale' };
         const VERSION = '1.0.0';
@@ -102,7 +108,7 @@
     <section class="pt-16 md:pt-20 pb-10 px-4 sm:px-6 text-center max-w-5xl mx-auto">
         <div class="inline-flex items-center space-x-2 bg-daw-card border border-daw-border px-3.5 py-1.5 rounded-full text-xs text-daw-muted mb-6">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Version <span data-version>1.0.0</span> &bull; macOS<span data-sale> &bull; <span data-sale-label>Launch sale</span>: up to <span data-sale-pct>40</span>% off</span></span>
+            <span>Version <span data-version>1.0.0</span> &bull; macOS<span data-sale> &bull; <span data-sale-label>Launch sale</span>: <span data-sale-pct>50</span>% off</span> &bull; Free download</span>
         </div>
         <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
             <span class="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">Not just a theme.</span><br>
@@ -113,7 +119,7 @@
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="#download" class="w-full sm:w-auto bg-daw-accent hover:bg-daw-hover text-white font-medium px-8 py-3 rounded-xl shadow-lg shadow-blue-500/20 transition text-center">
-                <i class="fa-solid fa-cart-shopping mr-1.5"></i> Get Sourbotrithy <span class="opacity-80">from <span data-from>$9</span></span>
+                <i class="fa-solid fa-cart-shopping mr-1.5"></i> Get Sourbotrithy <span class="opacity-80">from <span data-from>$5</span></span>
             </a>
             <a href="#theme" class="w-full sm:w-auto bg-daw-card hover:bg-daw-border border border-daw-border font-medium px-8 py-3 rounded-xl transition text-center">See what's inside</a>
         </div>
@@ -236,7 +242,7 @@
 
             <div class="grid md:grid-cols-5 gap-8 items-center">
                 <div class="md:col-span-2 md:order-1 order-2">
-                    <span class="text-xs font-mono text-daw-accent">EXPRESSION</span>
+                    <span class="text-xs font-mono text-daw-accent">EXPRESSION</span> <span class="ml-2 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-2 py-0.5">FREE</span>
                     <h3 class="text-2xl font-bold mt-1 mb-3">MPE Editor</h3>
                     <p class="text-daw-muted mb-4">Glide single notes, like the MPE piano roll of other DAWs. Click a note and drag its pitch line: only that note bends.</p>
                     <ul class="text-sm text-daw-muted space-y-1.5">
@@ -284,11 +290,11 @@
         </div>
     </section>
 
-    <!-- Download: three products. Prices, sale and links are set at the top of this file. -->
+    <!-- Download: the products. Prices, sale and links are set at the top of this file. -->
     <section id="download" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-daw-border/50 scroll-mt-16">
         <div class="text-center mb-10">
             <div data-sale class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4">
-                <i class="fa-solid fa-tag"></i><span><span data-sale-label>Launch sale</span>: up to <span data-sale-pct>40</span>% off until <span data-sale-end>December 31</span></span>
+                <i class="fa-solid fa-tag"></i><span><span data-sale-label>Launch sale</span>: <span data-sale-pct>50</span>% off Theme, Effects and Complete until <span data-sale-end>December 31</span></span>
             </div>
             <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Choose your Sourbotrithy</h2>
             <p class="text-daw-muted max-w-2xl mx-auto leading-relaxed">One-time payment. No subscription, no account, no license key. Free updates for version 1.</p>
@@ -314,26 +320,61 @@
                 <p class="text-sm text-daw-muted mb-5">Everything Sourbotrithy makes.</p>
                 <div class="mb-5" data-price="complete"></div>
                 <ul class="text-sm text-daw-muted space-y-2 mb-6 flex-1">
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Everything in Theme</strong></li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Everything in Engines</strong></li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">19 Sourbotrithy effects</strong>: EQ, compressors, limiter, multiband, imager, reverb, delay and more</li>
-                    <li data-save class="text-emerald-300"><i class="fa-solid fa-piggy-bank mr-2"></i>Save <span data-save-amount>$2</span> compared with Theme + Engines, and get the effects</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Theme</strong> with all its tools</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Chord Engine</strong> and <strong class="text-daw-text">Beat Engine</strong> (with Sound Engine)</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">All 19 effects</strong> and the <strong class="text-daw-text">MPE Editor</strong></li>
+                    <li data-save class="text-emerald-300"><i class="fa-solid fa-piggy-bank mr-2"></i>Save <span data-save-amount>$10</span> compared with buying them one by one</li>
                 </ul>
                 <a data-link="complete" href="#download" class="block text-center bg-daw-accent hover:bg-daw-hover text-white font-semibold py-3 rounded-xl shadow-lg shadow-blue-500/20 transition"><span class="dl-label">Get Complete</span></a>
             </div>
-            <!-- Engines -->
+            <!-- Effects -->
             <div class="bg-daw-card border border-daw-border rounded-2xl p-6 flex flex-col">
-                <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-drum text-daw-accent mr-2"></i>Engines</h3>
-                <p class="text-sm text-daw-muted mb-5">Make beats, chords and expressive MIDI.</p>
-                <div class="mb-5" data-price="engines"></div>
+                <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-wave-square text-daw-accent mr-2"></i>Effects</h3>
+                <p class="text-sm text-daw-muted mb-5">17 effects for mixing and mastering.</p>
+                <div class="mb-5" data-price="effects"></div>
                 <ul class="text-sm text-daw-muted space-y-2 mb-6 flex-1">
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Beat Engine: step sequencer, with Sound Engine</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Chord Engine: chord track and chord tools</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>MPE Editor</li>
-                    <li><i class="fa-solid fa-circle-info text-daw-muted mr-2"></i>Open them from the Actions list, or with one click on the Sourbotrithy theme's transport</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Dynamics: 1176, LA2A, Comp, Mastering Comp, Limiter, Multiband</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Vocals: DeEsser, De-Breath, Mouth DeClick, Vocal Rider</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Color and space: Saturator, Chorus, Flanger, Phaser, Reverb, Delay, Imager</li>
+                    <li><i class="fa-solid fa-circle-info text-daw-muted mr-2"></i>Works with any theme. No extensions needed.</li>
                 </ul>
-                <a data-link="engines" href="#download" class="block text-center bg-daw-border hover:bg-daw-accent text-white font-semibold py-3 rounded-xl transition"><span class="dl-label">Get Engines</span></a>
+                <a data-link="effects" href="#download" class="block text-center bg-daw-border hover:bg-daw-accent text-white font-semibold py-3 rounded-xl transition"><span class="dl-label">Get Effects</span></a>
             </div>
+        </div>
+
+        <!-- single engines -->
+        <h3 class="text-lg font-semibold text-center mt-12 mb-5">Just one engine?</h3>
+        <div class="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+            <div class="bg-daw-card border border-daw-border rounded-2xl p-5 flex items-center gap-5">
+                <div class="flex-1">
+                    <h4 class="font-bold"><i class="fa-solid fa-music text-daw-accent mr-2"></i>Chord Engine</h4>
+                    <p class="text-sm text-daw-muted mt-1">A chord track for REAPER, with Chord Sync: MIDI that follows your chords.</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <div data-price="chord" data-small></div>
+                    <a data-link="chord" href="#download" class="inline-block mt-2 bg-daw-border hover:bg-daw-accent text-white text-sm font-semibold px-4 py-2 rounded-lg transition"><span class="dl-label">Get it</span></a>
+                </div>
+            </div>
+            <div class="bg-daw-card border border-daw-border rounded-2xl p-5 flex items-center gap-5">
+                <div class="flex-1">
+                    <h4 class="font-bold"><i class="fa-solid fa-drum text-daw-accent mr-2"></i>Beat Engine</h4>
+                    <p class="text-sm text-daw-muted mt-1">Step sequencer with sample pads and patterns, plus the Sound Engine.</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <div data-price="beat" data-small></div>
+                    <a data-link="beat" href="#download" class="inline-block mt-2 bg-daw-border hover:bg-daw-accent text-white text-sm font-semibold px-4 py-2 rounded-lg transition"><span class="dl-label">Get it</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- free -->
+        <div class="mt-12 bg-gradient-to-r from-emerald-500/10 via-daw-card to-sky-500/10 border border-emerald-500/30 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto">
+            <div class="flex-1 text-center md:text-left">
+                <span class="text-xs font-bold text-emerald-300 tracking-wide">FREE</span>
+                <h3 class="text-2xl font-bold mt-1 mb-2">Try Sourbotrithy free</h3>
+                <p class="text-sm text-daw-muted">The <strong class="text-daw-text">Pro EQ</strong>, <strong class="text-daw-text">Vinyl</strong> and the <strong class="text-daw-text">MPE Editor</strong>: glide single notes in REAPER. Free to keep.</p>
+            </div>
+            <a data-link="free" href="#download" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-3 rounded-xl transition"><i class="fa-solid fa-download mr-1.5"></i><span class="dl-label">Download free</span></a>
         </div>
         <p class="text-xs text-daw-muted text-center mt-6">macOS &bull; REAPER 7+ &bull; Prices in USD &bull; Secure checkout by Polar</p>
     </section>
@@ -402,11 +443,11 @@
         <div class="space-y-3">
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Which one should I get?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed"><strong class="text-daw-text">Theme</strong> if you want a smarter REAPER for mixing and editing. <strong class="text-daw-text">Engines</strong> if you want the Beat Engine, Chord Engine and MPE Editor. <strong class="text-daw-text">Complete</strong> for everything, including the 19 effects: it costs less than Theme and Engines together.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed"><strong class="text-daw-text">Theme</strong> for a smarter REAPER when mixing and editing. <strong class="text-daw-text">Effects</strong> for 17 mixing and mastering effects. <strong class="text-daw-text">Chord Engine</strong> or <strong class="text-daw-text">Beat Engine</strong> if you only need that tool. <strong class="text-daw-text">Complete</strong> for everything: it costs much less than buying each one. Not sure yet? Start with the free download: Pro EQ, Vinyl and the MPE Editor.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Can I upgrade later?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes. Buy the other product any time and run its installer: it adds its parts and keeps what you have. To move up to Complete, email us with your order and we'll send a code so you only pay the difference.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed">Yes. Buy another product any time and run its installer: it adds its parts and keeps what you have. To move up to Complete, email us with your order and we'll send a code so you only pay the difference.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Does it work on Windows?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
@@ -473,28 +514,29 @@
         (function () {
             var end = SALE.ends ? new Date(SALE.ends + 'T23:59:59') : null;
             var on = !!(end && new Date() <= end);
-            function usd(n) { return '$' + n; }
-            function now(k) { return on ? PRICES[k].sale : PRICES[k].regular; }
+            function usd(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }        // 7.5 -> $7.50
+            function off(k) { return on && PRICES[k].sale < PRICES[k].regular; }  // is this one in the sale?
+            function now(k) { return off(k) ? PRICES[k].sale : PRICES[k].regular; }
             document.querySelectorAll('[data-price]').forEach(function (el) {
-                var k = el.getAttribute('data-price'), p = PRICES[k];
-                el.innerHTML = (on ? '<span class="text-xl text-daw-muted line-through mr-2">' + usd(p.regular) + '</span>' : '') +
-                    '<span class="text-4xl font-extrabold">' + usd(now(k)) + '</span>' +
-                    '<span class="text-sm text-daw-muted ml-1">USD</span>' +
-                    (on ? '<div class="text-xs text-emerald-300 mt-1">' + SALE.label + ': save ' + usd(p.regular - p.sale) + '</div>' : '');
+                var k = el.getAttribute('data-price'), p = PRICES[k], small = el.hasAttribute('data-small');
+                el.innerHTML = (off(k) ? '<span class="' + (small ? 'text-sm' : 'text-xl') + ' text-daw-muted line-through mr-2">' + usd(p.regular) + '</span>' : '') +
+                    '<span class="' + (small ? 'text-2xl' : 'text-4xl') + ' font-extrabold">' + usd(now(k)) + '</span>' +
+                    (small ? '' : '<span class="text-sm text-daw-muted ml-1">USD</span>') +
+                    (off(k) && !small ? '<div class="text-xs text-emerald-300 mt-1">' + SALE.label + ': save ' + usd(p.regular - p.sale) + '</div>' : '');
             });
-            var pct = 0;                                    // the biggest saving, for "up to ..% off"
-            Object.keys(PRICES).forEach(function (k) { pct = Math.max(pct, Math.round(100 * (1 - PRICES[k].sale / PRICES[k].regular))); });
+            var pct = 0;                                    // the biggest saving
+            Object.keys(PRICES).forEach(function (k) { if (off(k)) pct = Math.max(pct, Math.round(100 * (1 - PRICES[k].sale / PRICES[k].regular))); });
             document.querySelectorAll('[data-sale]').forEach(function (el) { if (!on) el.remove(); });
             document.querySelectorAll('[data-sale-pct]').forEach(function (el) { el.textContent = pct; });
             document.querySelectorAll('[data-sale-label]').forEach(function (el) { el.textContent = SALE.label; });
             if (end) document.querySelectorAll('[data-sale-end]').forEach(function (el) {
                 el.textContent = end.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
             });
-            var save = now('theme') + now('engines') - now('complete');
+            var save = now('theme') + now('effects') + now('chord') + now('beat') - now('complete');
             document.querySelectorAll('[data-save]').forEach(function (el) {
                 if (save > 0) el.querySelector('[data-save-amount]').textContent = usd(save); else el.remove();
             });
-            var from = Math.min(now('theme'), now('engines'), now('complete'));
+            var from = Math.min.apply(null, Object.keys(PRICES).map(now));
             document.querySelectorAll('[data-from]').forEach(function (el) { el.textContent = usd(from); });
         })();
         document.querySelectorAll('[data-email]').forEach(function (a) {
