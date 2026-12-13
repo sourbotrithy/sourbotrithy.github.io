@@ -47,7 +47,6 @@
         const LINKS = {
             free:     '',
             engines:  '',
-            effects:  '',
             theme:    '',
             complete: '',
             email:    'sourbotrithy.support@gmail.com'
@@ -55,9 +54,8 @@
         // sale = regular: not in the sale
         const PRICES = {
             engines:  { regular: 12, sale: 6 },
-            effects:  { regular: 10, sale: 5 },
             theme:    { regular: 15, sale: 7.5 },
-            complete: { regular: 29, sale: 14.5 }
+            complete: { regular: 22, sale: 11 }
         };
         const SALE = { ends: '2026-12-31', label: 'Launch sale' };
         const VERSION = '1.0.0';
@@ -261,12 +259,12 @@
     <!-- Effects -->
     <section id="effects" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-daw-border/50 scroll-mt-16">
         <div class="text-center mb-10">
-            <h2 class="text-3xl font-bold tracking-tight">19 effects</h2>
-            <p class="text-daw-muted mt-3">Mixing and mastering effects (JSFX) with factory presets, styled to match the theme. The four marked FREE are in the free download.</p>
+            <h2 class="text-3xl font-bold tracking-tight">19 effects, <span class="text-emerald-400">free</span></h2>
+            <p class="text-daw-muted mt-3">Mixing and mastering effects (JSFX) with factory presets, styled to match the theme. All of them are in the free download.</p>
         </div>
         <img src="images/effects.webp" alt="Sourbotrithy effects" class="shot w-full mb-8" data-zoom loading="lazy">
         <div class="flex flex-wrap justify-center gap-2 text-sm">
-            <span class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-emerald-200">EQ <span class="text-[10px] font-bold text-emerald-300 ml-1">FREE</span></span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">EQ</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Compressor</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">FET Compressor</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Opto Compressor</span>
@@ -274,13 +272,13 @@
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Limiter</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Multiband</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Imager</span>
-            <span class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-emerald-200">Reverb <span class="text-[10px] font-bold text-emerald-300 ml-1">FREE</span></span>
-            <span class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-emerald-200">Echo <span class="text-[10px] font-bold text-emerald-300 ml-1">FREE</span></span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Reverb</span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Echo</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Chorus</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Flanger</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Phaser</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Saturator</span>
-            <span class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-emerald-200">Vinyl <span class="text-[10px] font-bold text-emerald-300 ml-1">FREE</span></span>
+            <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Vinyl</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">De-Esser</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">Mouth De-Click</span>
             <span class="bg-daw-card border border-daw-border rounded-lg px-3 py-1.5 text-daw-muted">De-Breath</span>
@@ -297,7 +295,7 @@
             <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Choose your Sourbotrithy</h2>
             <p class="text-daw-muted max-w-2xl mx-auto leading-relaxed">One-time payment. No subscription, no account, no license key. Free updates for version 1.</p>
         </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <div class="grid md:grid-cols-3 gap-5 items-stretch">
             <!-- Theme -->
             <div class="bg-daw-card border border-daw-border rounded-2xl p-6 flex flex-col">
                 <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-palette text-daw-accent mr-2"></i>Theme</h3>
@@ -308,7 +306,7 @@
                     <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Browser: instruments, effects, samples, templates</li>
                     <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Project Manager and Render Manager</li>
                     <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>MIDI helpers: Velocity Tools, Dynamic Shaper, Smart duplicate</li>
-                    <li><i class="fa-solid fa-gift text-emerald-400 mr-2"></i>Plus all the free tools: Pro EQ, Reverb, Delay, Vinyl and the MPE Editor</li>
+                    <li><i class="fa-solid fa-gift text-emerald-400 mr-2"></i>Plus all the free tools: all 19 effects and the MPE Editor</li>
                 </ul>
                 <a data-link="theme" href="#download" class="block text-center bg-daw-border hover:bg-daw-accent text-white font-semibold py-3 rounded-xl transition"><span class="dl-label">Get Theme</span></a>
             </div>
@@ -321,23 +319,10 @@
                 <ul class="text-sm text-daw-muted space-y-2 mb-6 flex-1">
                     <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Theme</strong> with all its tools</li>
                     <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">Engines</strong>: Beat Engine, Sound Engine and Chord Engine</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><strong class="text-daw-text">All 19 effects</strong> and the <strong class="text-daw-text">MPE Editor</strong></li>
-                    <li data-save class="text-emerald-300"><i class="fa-solid fa-piggy-bank mr-2"></i>Save <span data-save-amount>$10</span> compared with buying Theme, Engines and Effects</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Plus all the free tools: <strong class="text-daw-text">19 effects</strong> and the <strong class="text-daw-text">MPE Editor</strong></li>
+                    <li data-save class="text-emerald-300"><i class="fa-solid fa-piggy-bank mr-2"></i>Save <span data-save-amount>$10</span> compared with buying Theme and Engines</li>
                 </ul>
                 <a data-link="complete" href="#download" class="block text-center bg-daw-accent hover:bg-daw-hover text-white font-semibold py-3 rounded-xl shadow-lg shadow-blue-500/20 transition"><span class="dl-label">Get Complete</span></a>
-            </div>
-            <!-- Effects -->
-            <div class="bg-daw-card border border-daw-border rounded-2xl p-6 flex flex-col">
-                <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-wave-square text-daw-accent mr-2"></i>Effects</h3>
-                <p class="text-sm text-daw-muted mb-5">15 effects for mixing and mastering.</p>
-                <div class="mb-5" data-price="effects"></div>
-                <ul class="text-sm text-daw-muted space-y-2 mb-6 flex-1">
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Dynamics: 1176, LA2A, Comp, Mastering Comp, Limiter, Multiband</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Vocals: DeEsser, De-Breath, Mouth DeClick, Vocal Rider</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Color and width: Saturator, Chorus, Flanger, Phaser, Imager</li>
-                    <li><i class="fa-solid fa-circle-info text-daw-muted mr-2"></i>Works with any theme. No extensions needed.</li>
-                </ul>
-                <a data-link="effects" href="#download" class="block text-center bg-daw-border hover:bg-daw-accent text-white font-semibold py-3 rounded-xl transition"><span class="dl-label">Get Effects</span></a>
             </div>
             <!-- Engines -->
             <div class="bg-daw-card border border-daw-border rounded-2xl p-6 flex flex-col">
@@ -359,7 +344,7 @@
             <div class="flex-1 text-center md:text-left">
                 <span class="text-xs font-bold text-emerald-300 tracking-wide">FREE</span>
                 <h3 class="text-2xl font-bold mt-1 mb-2">Try Sourbotrithy free</h3>
-                <p class="text-sm text-daw-muted">The <strong class="text-daw-text">Pro EQ</strong>, <strong class="text-daw-text">Reverb</strong>, <strong class="text-daw-text">Delay</strong> and <strong class="text-daw-text">Vinyl</strong> effects, and the <strong class="text-daw-text">MPE Editor</strong>: glide single notes in REAPER. Free to keep.</p>
+                <p class="text-sm text-daw-muted"><strong class="text-daw-text">All 19 effects</strong> with their presets (EQ, compressors, limiter, reverb, delay, vocal tools and more) and the <strong class="text-daw-text">MPE Editor</strong>: glide single notes in REAPER. Free to keep.</p>
             </div>
             <a data-link="free" href="#download" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-3 rounded-xl transition"><i class="fa-solid fa-download mr-1.5"></i><span class="dl-label">Download free</span></a>
         </div>
@@ -431,7 +416,7 @@
         <div class="space-y-3">
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Which one should I get?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
-                <p class="text-sm text-daw-muted mt-3 leading-relaxed"><strong class="text-daw-text">Theme</strong> for a smarter REAPER when mixing and editing. <strong class="text-daw-text">Effects</strong> for 15 mixing and mastering effects. <strong class="text-daw-text">Engines</strong> for the Beat Engine, Sound Engine and Chord Engine. <strong class="text-daw-text">Complete</strong> for everything: it costs much less than buying each one. Not sure yet? Start with the free download: Pro EQ, Reverb, Delay, Vinyl and the MPE Editor.</p>
+                <p class="text-sm text-daw-muted mt-3 leading-relaxed"><strong class="text-daw-text">Theme</strong> for a smarter REAPER when mixing and editing. <strong class="text-daw-text">Engines</strong> for the Beat Engine, Sound Engine and Chord Engine. <strong class="text-daw-text">Complete</strong> for both, for less. Not sure yet? Start with the free download: all 19 effects and the MPE Editor.</p>
             </details>
             <details class="bg-daw-card border border-daw-border rounded-xl p-5">
                 <summary class="flex justify-between items-center font-semibold">Can I upgrade later?<i class="fa-solid fa-chevron-down faq-chevron text-xs text-daw-muted transition"></i></summary>
@@ -520,7 +505,7 @@
             if (end) document.querySelectorAll('[data-sale-end]').forEach(function (el) {
                 el.textContent = end.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
             });
-            var save = now('theme') + now('effects') + now('engines') - now('complete');
+            var save = now('theme') + now('engines') - now('complete');
             document.querySelectorAll('[data-save]').forEach(function (el) {
                 if (save > 0) el.querySelector('[data-save-amount]').textContent = usd(save); else el.remove();
             });
